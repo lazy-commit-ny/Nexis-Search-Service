@@ -1,4 +1,3 @@
-# Nexis-Search-Service
 # Nexis Search Service
 
 [日本語](#日本語-japanese) | [English](#english)
