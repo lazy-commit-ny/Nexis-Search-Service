@@ -1,0 +1,173 @@
+document.addEventListener("DOMContentLoaded", () => {
+  const container = document.getElementById("searchBarContainer");
+  if (!container) return;
+
+  const sampleQueries = [
+    "iPhone 17",
+    "GitHub Pages 仕組み",
+    "WebLLM ブラウザ 実行",
+    "日本の世界遺産",
+    "宇宙 探査 2026"
+  ];
+
+  container.innerHTML = `
+    <form class="search-bar-form" id="nexisSearchForm" autocomplete="off">
+      <div class="search-bar-box">
+        <span class="search-icon-lead" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <input
+          type="search"
+          class="search-input"
+          id="nexisSearchInput"
+          placeholder="Nexis で検索..."
+          aria-label="検索キーワード"
+        />
+        <button type="button" class="search-clear-btn" id="nexisClearBtn" aria-label="入力をクリア">✕</button>
+        <button type="submit" class="search-submit-btn" id="nexisSubmitBtn">検索</button>
+      </div>
+      <div class="search-suggestions" id="nexisSuggestions" role="listbox"></div>
+    </form>
+  `;
+
+  const form = document.getElementById("nexisSearchForm");
+  const input = document.getElementById("nexisSearchInput");
+  const clearBtn = document.getElementById("nexisClearBtn");
+  const suggestionsEl = document.getElementById("nexisSuggestions");
+
+  function syncClearButton() {
+    if (input.value.trim().length > 0) {
+      clearBtn.classList.add("visible");
+    } else {
+      clearBtn.classList.remove("visible");
+    }
+  }
+
+  function saveHistory(query) {
+    const history = window.NexisState.history || [];
+    const filtered = history.filter((item) => item !== query);
+    filtered.unshift(query);
+    const nextHistory = filtered.slice(0, 15);
+    window.NexisState.history = nextHistory;
+    localStorage.setItem("nexis_search_history", JSON.stringify(nextHistory));
+  }
+
+  function renderSuggestions() {
+    const val = input.value.trim().toLowerCase();
+    const history = window.NexisState.history || [];
+
+    const items = [];
+    history.forEach((q) => {
+      if (!val || q.toLowerCase().includes(val)) {
+        items.push({ text: q, tag: "履歴" });
+      }
+    });
+    sampleQueries.forEach((q) => {
+      if ((!val || q.toLowerCase().includes(val)) && !items.some((i) => i.text === q)) {
+        items.push({ text: q, tag: "候補" });
+      }
+    });
+
+    const sliced = items.slice(0, 6);
+    if (sliced.length === 0) {
+      closeSuggestions();
+      return;
+    }
+
+    suggestionsEl.innerHTML = sliced
+      .map(
+        (item) => `
+          <button type="button" class="suggestion-item" data-query="${escapeHtmlAttr(item.text)}">
+            <span class="suggestion-label">${escapeHtmlText(item.text)}</span>
+            <span class="suggestion-tag">${escapeHtmlText(item.tag)}</span>
+          </button>
+        `
+      )
+      .join("");
+
+    suggestionsEl.classList.add("open");
+  }
+
+  function openSuggestions() {
+    renderSuggestions();
+  }
+
+  function closeSuggestions() {
+    suggestionsEl.classList.remove("open");
+  }
+
+  function triggerSearch(rawQuery) {
+    const query = (rawQuery || "").trim();
+    if (!query) return;
+
+    input.value = query;
+    syncClearButton();
+    closeSuggestions();
+    saveHistory(query);
+    window.NexisState.currentQuery = query;
+
+    if (typeof window.runNexisSearch === "function") {
+      window.runNexisSearch(query, window.NexisState.currentTab || "all");
+    }
+  }
+
+  // 外部（関連検索や履歴表示）から検索を実行できるように公開
+  window.setNexisSearchQuery = function (query, autoRun = true) {
+    input.value = query;
+    syncClearButton();
+    if (autoRun) {
+      triggerSearch(query);
+    }
+  };
+
+  input.addEventListener("focus", () => {
+    openSuggestions();
+  });
+
+  input.addEventListener("input", () => {
+    syncClearButton();
+    renderSuggestions();
+  });
+
+  clearBtn.addEventListener("click", () => {
+    input.value = "";
+    syncClearButton();
+    renderSuggestions();
+    input.focus();
+  });
+
+  suggestionsEl.addEventListener("click", (e) => {
+    const btn = e.target.closest(".suggestion-item");
+    if (!btn) return;
+    triggerSearch(btn.dataset.query);
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!form.contains(e.target)) {
+      closeSuggestions();
+    }
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    triggerSearch(input.value);
+  });
+
+  function escapeHtmlText(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function escapeHtmlAttr(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+});
