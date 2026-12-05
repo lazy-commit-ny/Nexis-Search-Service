@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nexis Search Service</title>
+  <link rel="stylesheet" href="./header.css" />
+  <link rel="stylesheet" href="./search-bar.css" />
+  <link rel="stylesheet" href="./results.css" />
+  <link rel="stylesheet" href="./footer.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ヘッダー・検索バー・カテゴリタブ領域 -->
+    <header class="nexis-header" id="nexisHeader">
+      <div class="header-top-row">
+        <button class="icon-btn" id="menuBtn" aria-label="メニュー" title="メニュー">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <a href="./" class="nexis-logo" id="logoLink" aria-label="Nexis Search Service ホーム">
+          <span class="logo-n">N</span><span class="logo-e">e</span><span class="logo-x">x</span><span class="logo-i">i</span><span class="logo-s">s</span>
+        </a>
+
+        <div class="header-right-actions">
+          <button class="icon-btn" id="infoBtn" aria-label="サービス情報" title="サービス情報">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+          </button>
+          <div class="user-badge" title="Nexis Guest">N</div>
+        </div>
+      </div>
+
+      <!-- 検索バー枠（search-bar.css / search-bar.js が担当） -->
+      <div class="search-bar-container" id="searchBarContainer"></div>
+
+      <!-- カテゴリタブ帯 -->
+      <nav class="category-tabs" id="categoryTabs" aria-label="検索カテゴリ">
+        <button class="tab-item active" data-tab="all">すべて</button>
+        <button class="tab-item" data-tab="images">画像</button>
+        <button class="tab-item" data-tab="videos">動画</button>
+        <button class="tab-item" data-tab="news">ニュース</button>
+      </nav>
+    </header>
+
+    <!-- メインコンテンツ（検索結果・関連検索） -->
+    <main class="nexis-main" id="nexisMain">
+      <div id="resultsContainer"></div>
+      <div id="relatedContainer"></div>
+    </main>
+
+    <!-- フッター（footer.css / footer.js が担当） -->
+    <footer class="nexis-footer" id="nexisFooter"></footer>
+  </div>
+
+  <!-- スライドメニュー（左上ハンバーガー用） -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="side-drawer" id="sideDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="drawer-title">Nexis Search Service</span>
+      <button class="icon-btn" id="closeDrawerBtn" aria-label="閉じる">✕</button>
+    </div>
+    <nav class="drawer-nav">
+      <button class="drawer-item" id="drawerHomeBtn">ホーム（トップに戻る）</button>
+      <button class="drawer-item" id="drawerHistoryBtn">検索履歴を表示</button>
+      <button class="drawer-item" id="drawerThemeBtn">ダークモード切替</button>
+      <hr class="drawer-divider" />
+      <a class="drawer-item" href="./README.md" target="_blank" rel="noopener">使い方・免責事項 (README)</a>
+      <a class="drawer-item" href="./LICENSE" target="_blank" rel="noopener">ライセンス (LICENSE)</a>
+    </nav>
+  </aside>
+
+  <script src="./header.js"></script>
+  <script src="./search-bar.js"></script>
+  <script src="./search-engine.js"></script>
+  <script src="./results.js"></script>
+  <script src="./footer.js"></script>
+</body>
+</html>
