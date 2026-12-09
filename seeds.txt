@@ -7,3 +7,7 @@ https://store.google.com
 https://www.apple.com/
 https://www.samsung.com/
 https://news.yahoo.co.jp/
+https://www.apple.com/jp/
+https://www.apple.com/jp/mac/
+https://www.apple.com/jp/iphone/
+https://www.apple.com/jp/ipad/
