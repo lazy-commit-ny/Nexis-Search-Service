@@ -13,11 +13,11 @@
     const relatedEl = document.getElementById("relatedContainer");
     if (!resultsEl || !relatedEl) return;
 
-    const starters = ["iPhone 17", "GitHub Pages", "宇宙", "プログラミング", "東京"];
+    const starters = ["Nexis", "iPhone 17", "GitHub Pages", "プログラミング", "宇宙"];
     resultsEl.innerHTML = `
       <div class="welcome-card">
         <div class="welcome-title">Nexis Search Service</div>
-        <div class="welcome-text">調べたいキーワードを入力して検索を実行してください。タップですぐ試せるキーワードはこちら：</div>
+        <div class="welcome-text">調べたいキーワードを入力して「検索」を押してください。タップですぐ試せるキーワードはこちら：</div>
         <div class="quick-chips">
           ${starters
             .map((word) => `<button type="button" class="quick-chip" data-query="${escapeHtml(word)}">${escapeHtml(word)}</button>`)
@@ -36,20 +36,6 @@
     });
   }
 
-  window.renderNexisLoading = function (query, tab) {
-    const resultsEl = document.getElementById("resultsContainer");
-    const relatedEl = document.getElementById("relatedContainer");
-    if (relatedEl) relatedEl.innerHTML = "";
-    if (!resultsEl) return;
-
-    resultsEl.innerHTML = `
-      <div class="status-box">
-        <div class="loading-spinner"></div>
-        <div>「<strong>${escapeHtml(query)}</strong>」を検索中... (${escapeHtml(tab)})</div>
-      </div>
-    `;
-  };
-
   window.renderNexisError = function (query, message) {
     const resultsEl = document.getElementById("resultsContainer");
     const relatedEl = document.getElementById("relatedContainer");
@@ -64,74 +50,43 @@
     `;
   };
 
-  window.renderNexisResults = function ({ query, tab, results, relatedQueries, elapsedSec }) {
+  window.renderNexisResults = function ({ query, tab, results, relatedQueries, elapsedSec, isFallback }) {
     const resultsEl = document.getElementById("resultsContainer");
     const relatedEl = document.getElementById("relatedContainer");
     if (!resultsEl || !relatedEl) return;
 
-    if (!results || results.length === 0) {
-      resultsEl.innerHTML = `
-        <div class="status-box">
-          「<strong>${escapeHtml(query)}</strong>」に一致する結果が見つかりませんでした。別のキーワードでも試してみてください。
-        </div>
-      `;
-      relatedEl.innerHTML = "";
-      return;
-    }
+    const noteText = isFallback
+      ? "直接一致する項目が少なかったため、関連度の高いインデックスを表示しています。"
+      : `「<strong>${escapeHtml(query)}</strong>」の検索結果：${results.length}件`;
 
-    let listHtml = "";
-
-    if (tab === "images") {
-      const imageCards = results
-        .filter((r) => r.thumbnail)
-        .map(
-          (item) => `
-            <a class="image-result-card" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
-              <img class="image-result-img" src="${escapeHtml(item.thumbnail)}" alt="${escapeHtml(item.title)}" loading="lazy" />
-              <div class="image-result-caption">${escapeHtml(item.title)}</div>
-            </a>
-          `
-        )
-        .join("");
-
-      listHtml = imageCards
-        ? `<div class="image-results-grid">${imageCards}</div>`
-        : `<div class="status-box">画像付きの結果が見つかりませんでした。「すべて」タブもご覧ください。</div>`;
-    } else {
-      listHtml = `
-        <div class="results-list">
-          ${results
-            .map(
-              (item) => `
-                <article class="result-card">
-                  <div class="result-body">
-                    <div class="result-source-row">
-                      <span class="source-pill">${escapeHtml(item.source || "Web")}</span>
-                      ${item.badge ? `<span class="badge-pill">${escapeHtml(item.badge)}</span>` : ""}
-                      <span class="result-url">${escapeHtml(item.displayUrl || item.url)}</span>
-                    </div>
-                    <a class="result-title-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
-                      ${escapeHtml(item.title)}
-                    </a>
-                    <p class="result-snippet">${escapeHtml(item.snippet || "")}</p>
+    const listHtml = `
+      <div class="results-list">
+        ${results
+          .map(
+            (item) => `
+              <article class="result-card">
+                <div class="result-body">
+                  <div class="result-source-row">
+                    <span class="source-pill">${escapeHtml(item.source || "Nexis")}</span>
+                    ${item.badge ? `<span class="badge-pill">${escapeHtml(item.badge)}</span>` : ""}
+                    <span class="result-url">${escapeHtml(item.displayUrl || item.url)}</span>
                   </div>
-                  ${
-                    item.thumbnail
-                      ? `<img class="result-thumb" src="${escapeHtml(item.thumbnail)}" alt="${escapeHtml(item.title)}" loading="lazy" />`
-                      : ""
-                  }
-                </article>
-              `
-            )
-            .join("")}
-        </div>
-      `;
-    }
+                  <a class="result-title-link" href="${escapeHtml(item.url)}" rel="noopener noreferrer">
+                    ${escapeHtml(item.title)}
+                  </a>
+                  <p class="result-snippet">${escapeHtml(item.snippet || "")}</p>
+                </div>
+              </article>
+            `
+          )
+          .join("")}
+      </div>
+    `;
 
     resultsEl.innerHTML = `
       <div class="search-meta-bar">
-        <span>「<strong>${escapeHtml(query)}</strong>」の検索結果：${results.length}件</span>
-        <span>約 ${escapeHtml(elapsedSec)} 秒</span>
+        <span>${noteText}</span>
+        <span>${escapeHtml(elapsedSec)} 秒</span>
       </div>
       ${listHtml}
     `;
@@ -218,7 +173,9 @@
     }
   };
 
-  document.addEventListener("DOMContentLoaded", () => {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", renderWelcome);
+  } else {
     renderWelcome();
-  });
+  }
 })();
