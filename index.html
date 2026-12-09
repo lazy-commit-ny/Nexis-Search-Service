@@ -11,7 +11,6 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- ヘッダー・検索バー・カテゴリタブ領域 -->
     <header class="nexis-header" id="nexisHeader">
       <div class="header-top-row">
         <button class="icon-btn" id="menuBtn" aria-label="メニュー" title="メニュー">
@@ -22,9 +21,12 @@
           </svg>
         </button>
 
-        <a href="./" class="nexis-logo" id="logoLink" aria-label="Nexis Search Service ホーム">
-          <span class="logo-n">N</span><span class="logo-e">e</span><span class="logo-x">x</span><span class="logo-i">i</span><span class="logo-s">s</span>
-        </a>
+        <nav class="header-tabs-inline" aria-label="検索カテゴリ">
+          <button class="tab-item active" data-tab="all">すべて</button>
+          <button class="tab-item" data-tab="images">画像</button>
+          <button class="tab-item" data-tab="videos">動画</button>
+          <button class="tab-item" data-tab="news">ニュース</button>
+        </nav>
 
         <div class="header-right-actions">
           <button class="icon-btn" id="infoBtn" aria-label="サービス情報" title="サービス情報">
@@ -36,30 +38,50 @@
           </button>
         </div>
       </div>
-
-      <!-- 検索バー枠（search-bar.css / search-bar.js が担当） -->
-      <div class="search-bar-container" id="searchBarContainer"></div>
-
-      <!-- カテゴリタブ帯 -->
-      <nav class="category-tabs" id="categoryTabs" aria-label="検索カテゴリ">
-        <button class="tab-item active" data-tab="all">すべて</button>
-        <button class="tab-item" data-tab="images">画像</button>
-        <button class="tab-item" data-tab="videos">動画</button>
-        <button class="tab-item" data-tab="news">ニュース</button>
-      </nav>
     </header>
 
-    <!-- メインコンテンツ（検索結果・関連検索） -->
     <main class="nexis-main" id="nexisMain">
+      <!-- ロゴ＋検索バー -->
+      <section class="hero-search-section" id="heroSearchSection">
+        <a href="./" class="nexis-brand" id="logoLink" aria-label="Nexis Search Service ホーム">
+          <span class="nexis-brand-mark" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+              <path d="M6 25V7L16 17L26 7V25" stroke="#1d4ed8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6 7L26 25" stroke="#06b6d4" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="nexis-brand-text">Nexis</span>
+        </a>
+
+        <form class="search-bar-form" id="nexisSearchForm" autocomplete="off">
+          <div class="search-bar-box">
+            <span class="search-icon-lead" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input
+              type="search"
+              class="search-input"
+              id="nexisSearchInput"
+              placeholder="Nexis で検索..."
+              aria-label="検索キーワード"
+            />
+            <button type="button" class="search-clear-btn" id="nexisClearBtn" aria-label="入力をクリア">✕</button>
+            <button type="submit" class="search-submit-btn" id="nexisSubmitBtn">検索</button>
+          </div>
+          <div class="search-suggestions" id="nexisSuggestions" role="listbox"></div>
+        </form>
+      </section>
+
       <div id="resultsContainer"></div>
       <div id="relatedContainer"></div>
     </main>
 
-    <!-- フッター（footer.css / footer.js が担当） -->
     <footer class="nexis-footer" id="nexisFooter"></footer>
   </div>
 
-  <!-- スライドメニュー（左上ハンバーガー用） -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-hidden="true">
     <div class="drawer-header">
@@ -77,9 +99,9 @@
   </aside>
 
   <script src="./header.js"></script>
-  <script src="./search-bar.js"></script>
   <script src="./search-engine.js"></script>
   <script src="./results.js"></script>
+  <script src="./search-bar.js"></script>
   <script src="./footer.js"></script>
 </body>
 </html>
