@@ -1722,5 +1722,52 @@
       "waze"
     ],
     "source": "support.google.com"
+  },
+  {
+    "title": "Apple（日本）",
+    "url": "https://www.apple.com/jp/",
+    "displayUrl": "www.apple.com › jp",
+    "snippet": "革新に満ちたAppleの世界へようこそ。AppleのウェブサイトではiPhoneからiPad、Apple Watch、Mac、Apple TVまで、すべての製品の購入ができます。アクセサリやエンターテインメントを探す時も、専任スペシャリストによるデバイスのサポートが必要な時もこのサイトでどうぞ。",
+    "keywords": [
+      "www.apple.com",
+      "jp"
+    ],
+    "source": "www.apple.com"
+  },
+  {
+    "title": "Mac - Apple（日本）",
+    "url": "https://www.apple.com/jp/mac/",
+    "displayUrl": "www.apple.com › jp › mac",
+    "snippet": "かつてないほどパワフルなMacのノートブックとデスクトップ。Appleシリコンの驚異的なパワー、内蔵。MacBook Neo、MacBook Air、MacBook Pro、iMac、Mac mini、Mac Studioを紹介します。",
+    "keywords": [
+      "www.apple.com",
+      "jp",
+      "mac"
+    ],
+    "source": "www.apple.com"
+  },
+  {
+    "title": "iPhone - Apple（日本）",
+    "url": "https://www.apple.com/jp/iphone/",
+    "displayUrl": "www.apple.com › jp › iphone",
+    "snippet": "Apple Intelligenceのために設計。iPhone Duo、iPhone 18 Pro、iPhone Air、iPhone 17、iPhone 17eを紹介します。",
+    "keywords": [
+      "www.apple.com",
+      "jp",
+      "iphone"
+    ],
+    "source": "www.apple.com"
+  },
+  {
+    "title": "iPad - Apple（日本）",
+    "url": "https://www.apple.com/jp/ipad/",
+    "displayUrl": "www.apple.com › jp › ipad",
+    "snippet": "iPadファミリーを紹介します。iPad Pro、iPad Air、iPad mini、iPadが勢ぞろい。仕事に、クリエイティブに、遊びに、ぴったりのiPadが見つかります。",
+    "keywords": [
+      "www.apple.com",
+      "jp",
+      "ipad"
+    ],
+    "source": "www.apple.com"
   }
 ]
