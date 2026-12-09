@@ -1,5 +1,4 @@
 (function () {
-  // Nexis 独自の自前検索インデックス（外部API不使用）
   const NEXIS_INDEX = [
     {
       id: "nx-1",
@@ -92,7 +91,6 @@
     const spaceSplit = normalized.split(/\s+/).filter(Boolean);
     const terms = new Set(spaceSplit);
 
-    // 日本語などの連続文字列からも2〜6文字のN-gramを補助的に抽出
     const compact = normalized.replace(/\s+/g, "");
     if (compact.length >= 2) {
       terms.add(compact);
@@ -119,4 +117,82 @@
     if (keywordsLower.some((k) => k.includes(lowerQuery) || lowerQuery.includes(k))) score += 14;
 
     terms.forEach((term) => {
-      if
+      if (term.length < 2) return;
+      if (titleLower.includes(term)) score += 8;
+      if (snippetLower.includes(term)) score += 4;
+      if (keywordsLower.some((k) => k.includes(term) || term.includes(k))) score += 6;
+    });
+
+    return { item, score };
+  }
+
+  function buildRelatedQueries(query, matchedResults) {
+    const clean = normalizeQuery(query);
+    const pool = [
+      `${clean} とは`,
+      `${clean} 仕組み`,
+      `${clean} 使い方`,
+      "Nexis Search Service とは",
+      "GitHub Pages で静的サイトを公開する手順",
+      "iPhone 17 の特徴とチェックポイント"
+    ];
+
+    matchedResults.slice(0, 3).forEach((r) => {
+      if (r.title && r.title !== clean) {
+        pool.unshift(r.title);
+      }
+    });
+
+    const unique = [];
+    pool.forEach((word) => {
+      const w = word.trim();
+      if (w && !unique.includes(w) && w.toLowerCase() !== clean.toLowerCase()) {
+        unique.push(w);
+      }
+    });
+    return unique.slice(0, 5);
+  }
+
+  window.runNexisSearch = function (rawQuery, tab = "all") {
+    const query = normalizeQuery(rawQuery);
+    if (!query) return;
+
+    const startTime = performance.now();
+    window.NexisState = window.NexisState || { currentQuery: "", currentTab: "all", history: [] };
+    window.NexisState.currentQuery = query;
+    window.NexisState.currentTab = tab;
+
+    const terms = extractTerms(query);
+    const scoredAll = NEXIS_INDEX.map((item) => scoreItem(item, query, terms));
+    const hits = scoredAll
+      .filter((entry) => entry.score > 0)
+      .sort((a, b) => b.score - a.score || (b.item.baseScore || 0) - (a.item.baseScore || 0))
+      .map((entry) => ({ ...entry.item, score: entry.score }));
+
+    const finalResults =
+      hits.length > 0
+        ? hits
+        : NEXIS_INDEX.slice()
+            .sort((a, b) => (b.baseScore || 0) - (a.baseScore || 0))
+            .slice(0, 4)
+            .map((item) => ({
+              ...item,
+              badge: "関連候補",
+              score: item.baseScore || 1
+            }));
+
+    const relatedQueries = buildRelatedQueries(query, finalResults);
+    const elapsedSec = ((performance.now() - startTime) / 1000).toFixed(3);
+
+    if (typeof window.renderNexisResults === "function") {
+      window.renderNexisResults({
+        query,
+        tab,
+        results: finalResults,
+        relatedQueries,
+        elapsedSec,
+        isFallback: hits.length === 0
+      });
+    }
+  };
+})();
