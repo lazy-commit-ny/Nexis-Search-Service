@@ -1,7 +1,13 @@
-window.NexisState = {
+window.NexisState = window.NexisState || {
   currentQuery: "",
   currentTab: "all",
-  history: JSON.parse(localStorage.getItem("nexis_search_history") || "[]")
+  history: (function () {
+    try {
+      return JSON.parse(localStorage.getItem("nexis_search_history") || "[]");
+    } catch (_) {
+      return [];
+    }
+  })()
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -15,28 +21,30 @@ document.addEventListener("DOMContentLoaded", () => {
   const drawerHistoryBtn = document.getElementById("drawerHistoryBtn");
   const infoBtn = document.getElementById("infoBtn");
 
-  // 保存済みダークモードの復元
-  if (localStorage.getItem("nexis_dark_mode") === "true") {
-    document.body.classList.add("dark-mode");
-  }
+  try {
+    if (localStorage.getItem("nexis_dark_mode") === "true") {
+      document.body.classList.add("dark-mode");
+    }
+  } catch (_) {}
 
   function openDrawer() {
+    if (!sideDrawer || !drawerBackdrop) return;
     sideDrawer.classList.add("open");
     drawerBackdrop.classList.add("open");
     sideDrawer.setAttribute("aria-hidden", "false");
   }
 
   function closeDrawer() {
+    if (!sideDrawer || !drawerBackdrop) return;
     sideDrawer.classList.remove("open");
     drawerBackdrop.classList.remove("open");
     sideDrawer.setAttribute("aria-hidden", "true");
   }
 
-  menuBtn.addEventListener("click", openDrawer);
-  closeDrawerBtn.addEventListener("click", closeDrawer);
-  drawerBackdrop.addEventListener("click", closeDrawer);
+  if (menuBtn) menuBtn.addEventListener("click", openDrawer);
+  if (closeDrawerBtn) closeDrawerBtn.addEventListener("click", closeDrawer);
+  if (drawerBackdrop) drawerBackdrop.addEventListener("click", closeDrawer);
 
-  // カテゴリタブ切り替え
   tabButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       tabButtons.forEach((b) => b.classList.remove("active"));
@@ -48,33 +56,42 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // ダークモード切替（フッターからも呼べるようにグローバル関数化）
   window.toggleNexisDarkMode = function () {
     const isDark = document.body.classList.toggle("dark-mode");
-    localStorage.setItem("nexis_dark_mode", isDark ? "true" : "false");
+    try {
+      localStorage.setItem("nexis_dark_mode", isDark ? "true" : "false");
+    } catch (_) {}
     if (typeof window.updateFooterThemeLabel === "function") {
       window.updateFooterThemeLabel();
     }
   };
 
-  drawerThemeBtn.addEventListener("click", () => {
-    window.toggleNexisDarkMode();
-    closeDrawer();
-  });
+  if (drawerThemeBtn) {
+    drawerThemeBtn.addEventListener("click", () => {
+      window.toggleNexisDarkMode();
+      closeDrawer();
+    });
+  }
 
-  drawerHomeBtn.addEventListener("click", () => {
-    closeDrawer();
-    window.location.href = "./";
-  });
+  if (drawerHomeBtn) {
+    drawerHomeBtn.addEventListener("click", () => {
+      closeDrawer();
+      window.location.href = "./";
+    });
+  }
 
-  drawerHistoryBtn.addEventListener("click", () => {
-    closeDrawer();
-    if (typeof window.showNexisHistory === "function") {
-      window.showNexisHistory();
-    }
-  });
+  if (drawerHistoryBtn) {
+    drawerHistoryBtn.addEventListener("click", () => {
+      closeDrawer();
+      if (typeof window.showNexisHistory === "function") {
+        window.showNexisHistory();
+      }
+    });
+  }
 
-  infoBtn.addEventListener("click", () => {
-    alert("Nexis Search Service (Beta)\nクライアントサイドWeb検索インターフェース\n※本ソフトウェアおよび関連コンテンツの一部にAIを使っています。");
-  });
+  if (infoBtn) {
+    infoBtn.addEventListener("click", () => {
+      alert("Nexis Search Service\n独立型Web検索インターフェース\n※本ソフトウェアおよび関連コンテンツの一部にAIを使っています。");
+    });
+  }
 });
