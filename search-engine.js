@@ -69,6 +69,73 @@
       .trim();
   }
 
+  function decodeUrlSafe(rawUrl) {
+    try {
+      return decodeURIComponent(rawUrl);
+    } catch (_) {
+      return rawUrl;
+    }
+  }
+
+  function scoreByUrlAndContent(item, lowerQuery, terms) {
+    const titleLower = String(item.title || "").toLowerCase();
+    const snippetLower = String(item.snippet || "").toLowerCase();
+    const urlLower = decodeUrlSafe(String(item.url || "")).toLowerCase();
+    const displayUrlLower = decodeUrlSafe(String(item.displayUrl || "")).toLowerCase();
+    const kwLower = Array.isArray(item.keywords)
+      ? decodeUrlSafe(item.keywords.join(" ")).toLowerCase()
+      : "";
+
+    const contentText = `${titleLower} ${snippetLower} ${kwLower}`;
+    const urlText = `${urlLower} ${displayUrlLower}`;
+
+    let contentScore = 0;
+    let urlScore = 0;
+
+    // フレーズ全体の一致（内容・URLそれぞれ評価）
+    if (titleLower.includes(lowerQuery)) contentScore += 28;
+    if (snippetLower.includes(lowerQuery)) contentScore += 14;
+    if (kwLower.includes(lowerQuery)) contentScore += 10;
+
+    if (urlText.includes(lowerQuery)) urlScore += 12;
+
+    // 単語単位の一致
+    let matchedTerms = 0;
+    for (let i = 0; i < terms.length; i++) {
+      const term = terms[i];
+      if (term.length < 2) continue;
+
+      let termHit = false;
+      if (titleLower.includes(term)) {
+        contentScore += 12;
+        termHit = true;
+      }
+      if (snippetLower.includes(term)) {
+        contentScore += 6;
+        termHit = true;
+      }
+      if (kwLower.includes(term)) {
+        contentScore += 5;
+        termHit = true;
+      }
+      if (urlText.includes(term)) {
+        urlScore += 5;
+        termHit = true;
+      }
+      if (termHit) matchedTerms++;
+    }
+
+    if (terms.length > 1 && matchedTerms === terms.length) {
+      contentScore += 15;
+    }
+
+    // URL・内容の両方にヒットした場合は少し加点して総合力を評価
+    const bothBonus = contentScore > 0 && urlScore > 0 ? 8 : 0;
+    const totalScore = contentScore + urlScore + bothBonus;
+
+    return { totalScore, contentScore, urlScore };
+  }
+
   function buildRelatedQueries(query, matchedResults) {
     const clean = normalizeQuery(query);
     const pool = [`${clean} とは`, `${clean} 使い方`, `${clean} 仕組み`];
@@ -105,26 +172,21 @@
       const scored = [];
       for (let i = 0; i < index.length; i++) {
         const item = index[i];
-        const titleLower = String(item.title || "").toLowerCase();
-        const snippetLower = String(item.snippet || "").toLowerCase();
-        const urlLower = String(item.url || "").toLowerCase();
-        const kwLower = Array.isArray(item.keywords)
-          ? item.keywords.map((k) => String(k).toLowerCase()).join(" ")
-          : "";
-        const hay = `${titleLower} ${snippetLower} ${urlLower} ${kwLower}`;
-
-        let score = 0;
-        if (titleLower.includes(lowerQuery)) score += 30;
-        if (hay.includes(lowerQuery)) score += 15;
-
-        for (let j = 0; j < terms.length; j++) {
-          const t = terms[j];
-          if (titleLower.includes(t)) score += 10;
-          if (hay.includes(t)) score += 5;
-        }
-
-        if (score > 0) {
-          scored.push({ item, score });
+        const { totalScore, contentScore, urlScore } = scoreByUrlAndContent(
+          item,
+          lowerQuery,
+          terms
+        );
+        if (totalScore > 0) {
+          scored.push({
+            item: {
+              ...item,
+              score: totalScore,
+              contentScore,
+              urlScore
+            },
+            score: totalScore
+          });
         }
       }
 
