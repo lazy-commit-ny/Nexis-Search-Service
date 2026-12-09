@@ -1,107 +1,236 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Nexis Search Service</title>
-  <link rel="stylesheet" href="./header.css" />
-  <link rel="stylesheet" href="./search-bar.css" />
-  <link rel="stylesheet" href="./results.css" />
-  <link rel="stylesheet" href="./footer.css" />
-</head>
-<body>
-  <div class="app-shell">
-    <header class="nexis-header" id="nexisHeader">
-      <div class="header-top-row">
-        <button class="icon-btn" id="menuBtn" aria-label="メニュー" title="メニュー">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </button>
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f4f6f9;
+  --bg-card: #ffffff;
+  --text-primary: #18191c;
+  --text-secondary: #5c6270;
+  --link-color: #1558d6;
+  --url-color: #3c4043;
+  --border-color: #dfe3ea;
+  --accent-blue: #1d4ed8;
+  --brand-color: #1d4ed8;
+  --shadow-sm: 0 2px 8px rgba(24, 25, 28, 0.08);
+}
 
-        <nav class="header-tabs-inline" aria-label="検索カテゴリ">
-          <button class="tab-item active" data-tab="all">すべて</button>
-          <button class="tab-item" data-tab="images">画像</button>
-          <button class="tab-item" data-tab="videos">動画</button>
-          <button class="tab-item" data-tab="news">ニュース</button>
-        </nav>
+body.dark-mode {
+  --bg-primary: #14161a;
+  --bg-secondary: #1e2229;
+  --bg-card: #1a1d24;
+  --text-primary: #eef0f4;
+  --text-secondary: #9aa2b1;
+  --link-color: #7aa7ff;
+  --url-color: #b4bccb;
+  --border-color: #2e3440;
+  --accent-blue: #6096ff;
+  --brand-color: #6096ff;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
 
-        <div class="header-right-actions">
-          <button class="icon-btn" id="infoBtn" aria-label="サービス情報" title="サービス情報">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="16" x2="12" y2="12"></line>
-              <line x1="12" y1="8" x2="12.01" y2="8"></line>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </header>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    <main class="nexis-main" id="nexisMain">
-      <!-- ロゴ＋検索バー -->
-      <section class="hero-search-section" id="heroSearchSection">
-        <a href="./" class="nexis-brand" id="logoLink" aria-label="Nexis Search Service ホーム">
-          <span class="nexis-brand-mark" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
-              <path d="M6 25V7L16 17L26 7V25" stroke="#1d4ed8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M6 7L26 25" stroke="#06b6d4" stroke-width="2.6" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <span class="nexis-brand-text">Nexis</span>
-        </a>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.5;
+  transition: background-color 0.2s, color 0.2s;
+}
 
-        <form class="search-bar-form" id="nexisSearchForm" autocomplete="off">
-          <div class="search-bar-box">
-            <span class="search-icon-lead" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <circle cx="11" cy="11" r="7"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-            </span>
-            <input
-              type="search"
-              class="search-input"
-              id="nexisSearchInput"
-              placeholder="Nexis で検索..."
-              aria-label="検索キーワード"
-            />
-            <button type="button" class="search-clear-btn" id="nexisClearBtn" aria-label="入力をクリア">✕</button>
-            <button type="submit" class="search-submit-btn" id="nexisSubmitBtn">検索</button>
-          </div>
-          <div class="search-suggestions" id="nexisSuggestions" role="listbox"></div>
-        </form>
-      </section>
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
 
-      <div id="resultsContainer"></div>
-      <div id="relatedContainer"></div>
-    </main>
+.nexis-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+}
 
-    <footer class="nexis-footer" id="nexisFooter"></footer>
-  </div>
+.header-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  max-width: 760px;
+  margin: 0 auto;
+}
 
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="side-drawer" id="sideDrawer" aria-hidden="true">
-    <div class="drawer-header">
-      <span class="drawer-title">Nexis Search Service</span>
-      <button class="icon-btn" id="closeDrawerBtn" aria-label="閉じる">✕</button>
-    </div>
-    <nav class="drawer-nav">
-      <button class="drawer-item" id="drawerHomeBtn">ホーム（トップに戻る）</button>
-      <button class="drawer-item" id="drawerHistoryBtn">検索履歴を表示</button>
-      <button class="drawer-item" id="drawerThemeBtn">ダークモード切替</button>
-      <hr class="drawer-divider" />
-      <a class="drawer-item" href="./README.md" target="_blank" rel="noopener">使い方・免責事項 (README)</a>
-      <a class="drawer-item" href="./LICENSE" target="_blank" rel="noopener">ライセンス (LICENSE)</a>
-    </nav>
-  </aside>
+.icon-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
 
-  <script src="./header.js"></script>
-  <script src="./search-engine.js"></script>
-  <script src="./results.js"></script>
-  <script src="./search-bar.js"></script>
-  <script src="./footer.js"></script>
-</body>
-</html>
+.icon-btn:active {
+  background-color: var(--bg-secondary);
+}
+
+.header-tabs-inline {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.header-tabs-inline::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-item {
+  background: none;
+  border: none;
+  border-bottom: 2.5px solid transparent;
+  padding: 8px 2px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tab-item.active {
+  color: var(--accent-blue);
+  border-bottom-color: var(--accent-blue);
+  font-weight: 700;
+}
+
+.header-right-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.nexis-main {
+  flex: 1;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 18px 16px 28px;
+}
+
+.hero-search-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.nexis-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--brand-color);
+  margin-bottom: 14px;
+  user-select: none;
+}
+
+.nexis-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nexis-brand-text {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.side-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 270px;
+  max-width: 80vw;
+  background-color: var(--bg-primary);
+  z-index: 210;
+  transform: translateX(-100%);
+  transition: transform 0.22s ease;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+}
+
+.side-drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.drawer-title {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.drawer-nav {
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.drawer-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  text-decoration: none;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.drawer-item:active {
+  background-color: var(--bg-secondary);
+}
+
+.drawer-divider {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 8px 0;
+}
