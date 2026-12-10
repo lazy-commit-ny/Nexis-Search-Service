@@ -899,10 +899,10 @@
     "source": "developers.google.com"
   },
   {
-    "title": "Google Developer Program",
+    "title": "Google Cloud と NVIDIA | Community, Network, Stories, and Programs - Google for Developers",
     "url": "https://developers.google.com/community/nvidia?hl=ja",
     "displayUrl": "developers.google.com › community › nvidia",
-    "snippet": "Join the Builders Hub, the official Google Developer Program portal. Build your skills with hands-on training, earn gamified badges, claim credits, and track your professional development journey toda",
+    "snippet": "メイン コンテンツにスキップ 商品 プラットフォームとオペレーティング システム Android → Google AI → Chrome → Google Cloud → Firebase → フレームワーク、IDE、SDK Jetpack Compose → Android Studio → Google AI S",
     "keywords": [
       "developers.google.com",
       "community",
@@ -1769,5 +1769,59 @@
       "ipad"
     ],
     "source": "www.apple.com"
+  },
+  {
+    "title": "2026-12-09から1日間の記事一覧 - Apple 製品について書いていくblog アクセス解析 Apple案内AI - 30秒製品診断",
+    "url": "https://iphoneapple.hatenablog.com/archive/2026/12/09",
+    "displayUrl": "iphoneapple.hatenablog.com › archive › 2026 › 12",
+    "snippet": "旧　iphoneappleのブログ　　このブログでは、iPhone,Mac,iPad,などのApple製品について書いていきます。",
+    "keywords": [
+      "iphoneapple.hatenablog.com",
+      "archive",
+      "2026",
+      "12",
+      "09"
+    ],
+    "source": "iphoneapple.hatenablog.com"
+  },
+  {
+    "title": "AI製品診断を開始について - Apple 製品について書いていくblog アクセス解析 Apple案内AI - 30秒製品診断",
+    "url": "https://iphoneapple.hatenablog.com/entry/2026/12/09/202410",
+    "displayUrl": "iphoneapple.hatenablog.com › entry › 2026 › 12",
+    "snippet": "ランキング参加中【公式】2026年開設ブログ ランキング参加中Apple 「AI製品診断を開始」のボタン 先日、「AI製品診断を開始」というボタンを設置させていただきました。 「AI」の回答画面 みなさん使ってみてお分かりになったと思いますが、これはAIではなくただのチャットです。AIとの表記は、今後AIに変更をするためにAIでない時からこのような表示をしてしまいました。申し訳ありません。本物のA",
+    "keywords": [
+      "iphoneapple.hatenablog.com",
+      "entry",
+      "2026",
+      "12",
+      "09",
+      "202410"
+    ],
+    "source": "iphoneapple.hatenablog.com"
+  },
+  {
+    "title": "AIがAIを設計する！次世代プロジェクトの内容と今後の展開について - Apple 製品について書いていくblog アクセス解析 Apple案内AI - 30秒製品診断",
+    "url": "https://iphoneapple.hatenablog.com/entry/AIcraftgemini",
+    "displayUrl": "iphoneapple.hatenablog.com › entry › AIcraftgemini",
+    "snippet": "ランキング参加中【公式】2026年開設ブログ ランキング参加中Apple こんにちは！ 今回は新しい実験として、「AIをAIに作らせてみる」というプロジェクトに挑戦します！使用するAIは Gemini（自動モード） です。 CNET Japanより 普段、私たちはChatGPTやGeminiなどのAIに質問をしたり、文章を書いてもらったりしていると思います。では、そのAIに「あなた自身のような新し",
+    "keywords": [
+      "iphoneapple.hatenablog.com",
+      "entry",
+      "AIcraftgemini"
+    ],
+    "source": "iphoneapple.hatenablog.com"
+  },
+  {
+    "title": "Apple公式が提案するChromeより高性能なSafariの魅力とは - Apple 製品について書いていくblog 最終更新日 アクセス解析 Apple案内AI - 30秒製品診断",
+    "url": "https://iphoneapple.hatenablog.com/entry/Safari/switch",
+    "displayUrl": "iphoneapple.hatenablog.com › entry › Safari › switch",
+    "snippet": "ランキング参加中【公式】2026年開設ブログ 先日、Google ChromeでWebサイトを見ていたところ、「Safari」の広告が表示されました。リンク先がApple.comであることを確認した上でアクセスしてみました。 www.apple.com たどり着いたのは、Apple公式の「Safariへの乗り換え」というページでした。 Apple.comより ページを開くと、Chromeを強く意識",
+    "keywords": [
+      "iphoneapple.hatenablog.com",
+      "entry",
+      "Safari",
+      "switch"
+    ],
+    "source": "iphoneapple.hatenablog.com"
   }
 ]
